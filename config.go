@@ -69,7 +69,7 @@ func Configure[T Config](log logger, defaults map[string]any) (*atomic.Pointer[T
 		}
 	}
 
-	if err := viper.Unmarshal(config); err != nil {
+	if err := viper.Unmarshal(&config); err != nil {
 		return nil, err
 	}
 
