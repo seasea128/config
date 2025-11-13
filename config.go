@@ -5,6 +5,7 @@ import (
 	"sync/atomic"
 
 	"github.com/fsnotify/fsnotify"
+	"github.com/go-viper/mapstructure/v2"
 	"github.com/spf13/viper"
 )
 
@@ -69,7 +70,9 @@ func Configure[T Config](log logger, defaults map[string]any) (*atomic.Pointer[T
 		}
 	}
 
-	if err := viper.Unmarshal(&config); err != nil {
+	if err := viper.Unmarshal(&config, func(config *mapstructure.DecoderConfig) {
+		config.Squash = true
+	}); err != nil {
 		return nil, err
 	}
 
@@ -80,7 +83,9 @@ func Configure[T Config](log logger, defaults map[string]any) (*atomic.Pointer[T
 		viper.OnConfigChange(func(event fsnotify.Event) {
 			var newConfig T
 			log.Infof("Event: %s", event)
-			if err := viper.Unmarshal(newConfig); err != nil {
+			if err := viper.Unmarshal(newConfig, func(config *mapstructure.DecoderConfig) {
+				config.Squash = true
+			}); err != nil {
 				log.Errorf("Config reload error: %s", err.Error())
 				return
 			}
