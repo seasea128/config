@@ -2,7 +2,6 @@ package config
 
 import (
 	"encoding/json"
-	"maps"
 	"sync/atomic"
 
 	"github.com/fsnotify/fsnotify"
