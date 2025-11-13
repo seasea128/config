@@ -2,6 +2,7 @@ package config
 
 import (
 	"encoding/json"
+	"maps"
 	"sync/atomic"
 
 	"github.com/fsnotify/fsnotify"
@@ -50,6 +51,9 @@ func Configure[T Config](log logger, defaults map[string]any) (*atomic.Pointer[T
 	viper.SetConfigType("json")
 	viper.AddConfigPath(".")
 	for key, def := range defaults {
+		viper.SetDefault(key, def)
+	}
+	for key, def := range BaseConfigDefault {
 		viper.SetDefault(key, def)
 	}
 
