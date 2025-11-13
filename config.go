@@ -40,7 +40,7 @@ type Config interface {
 }
 
 type logger interface {
-	Info(string)
+	Info(i ...interface{})
 	Infof(string, ...any)
 	Fatalf(string, ...any)
 	Errorf(string, ...any)
