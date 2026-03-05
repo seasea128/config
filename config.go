@@ -83,7 +83,7 @@ func Configure[T Config](log logger, defaults map[string]any) (*atomic.Pointer[T
 		viper.OnConfigChange(func(event fsnotify.Event) {
 			var newConfig T
 			log.Infof("Event: %s", event)
-			if err := viper.Unmarshal(newConfig, func(config *mapstructure.DecoderConfig) {
+			if err := viper.Unmarshal(&newConfig, func(config *mapstructure.DecoderConfig) {
 				config.Squash = true
 			}); err != nil {
 				log.Errorf("Config reload error: %s", err.Error())
