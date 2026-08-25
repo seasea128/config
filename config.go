@@ -46,8 +46,8 @@ type logger interface {
 	Errorf(string, ...any)
 }
 
-func Configure[T Config](log logger, defaults map[string]any) (*atomic.Pointer[T], error) {
-	viper.SetConfigName("config")
+func Configure[T Config](log logger, defaults map[string]any, configFileName string) (*atomic.Pointer[T], error) {
+	viper.SetConfigName(configFileName)
 	viper.SetConfigType("json")
 	viper.AddConfigPath(".")
 	for key, def := range defaults {
