@@ -60,7 +60,7 @@ func Configure[T Config](log logger, defaults map[string]any, configFileName str
 	var config T
 	if err := viper.ReadInConfig(); err != nil {
 		if _, ok := err.(viper.ConfigFileNotFoundError); ok {
-			log.Info("config.json not found, creating default config file")
+			log.Infof("%s.json not found, creating default config file", configFileName)
 			err := viper.SafeWriteConfig()
 			if err != nil {
 				return nil, err
