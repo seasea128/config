@@ -50,10 +50,10 @@ func Configure[T Config](log logger, defaults map[string]any, configFileName str
 	viper.SetConfigName(configFileName)
 	viper.SetConfigType("json")
 	viper.AddConfigPath(".")
-	for key, def := range defaults {
+	for key, def := range BaseConfigDefault {
 		viper.SetDefault(key, def)
 	}
-	for key, def := range BaseConfigDefault {
+	for key, def := range defaults {
 		viper.SetDefault(key, def)
 	}
 
